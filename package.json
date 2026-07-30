@@ -1,0 +1,22 @@
+{
+  "name": "test-template",
+  "version": "1.0.0",
+  "description": "全栈自动化测试模板（分层架构：UI + API + DB 验证 + Faker；白盒可选）",
+  "private": true,
+  "scripts": {
+    "test": "playwright test --workers=1",
+    "test:examples": "playwright test tests/ui/examples/ --workers=1",
+    "test:list": "playwright test --list",
+    "auth": "playwright test tests/setup/auth.setup.ts --project=chromium"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^10.4.0",
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^25.3.5",
+    "exceljs": "^4.4.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "mysql2": "^3.22.1"
+  }
+}

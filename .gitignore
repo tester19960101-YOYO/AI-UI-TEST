@@ -1,0 +1,28 @@
+# 本地敏感信息（密码、token 等）—— 永不进 git
+.env.local
+.env*.local
+.claude/settings.local.json
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Playwright
+playwright-report/
+test-results/
+.playwright-mcp/
+
+# 测试输出(执行痕迹,reset 时统一处理)
+docs/testReport/*.html
+docs/screenshots/diag-*.png
+docs/screenshots/.steps/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# 防 shell 重定向误产物(recordFail bug body 含 `> today` `> d` 等会被 shell 解释)
+/d
+/today

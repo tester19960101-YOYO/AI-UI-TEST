@@ -1,0 +1,7 @@
+# API spec 存放目录
+#
+# 删除示例 spec 后请保留本文件，避免空目录被 Git/find 忽略，
+# 否则 auto-testing 编排器的"自动检测 API"规则会失效。
+#
+# 实际 spec 命名：tests/api/{module}.spec.ts
+# 示例：tests/api/user-api.spec.ts

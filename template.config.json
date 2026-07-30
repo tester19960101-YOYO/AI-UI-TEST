@@ -1,0 +1,66 @@
+{
+  "description": "testTemplate 模板/实例分层配置。scripts/reset-for-new-project.ts 读此文件执行迁移清理。修改这一个 JSON 即可调整迁移行为，无需改脚本代码。",
+
+  "clear": {
+    "comment": "A 档：全删（保留目录自身，不保留文件）。实例层痕迹，留下会污染新项目。",
+    "globs": [
+      "auth/*.json",
+      "docs/screenshots/*",
+      "docs/testReport/*",
+      "docs/requirements/*",
+      "docs/test-plan/*",
+      "docs/test-cases/*",
+      "docs/menu-tree.json",
+      "docs/dataFile/*",
+      "tests/ui/*.spec.ts",
+      "tests/api/*.spec.ts",
+      "playwright-report/*",
+      "test-results/*"
+    ]
+  },
+
+  "resetJson": {
+    "comment": "B 档：重置为指定 JSON 内容。文件必须存在；内容被覆盖为下列值。",
+    "files": {
+      "docs/cleanup-data.json": {},
+      ".claude/settings.json": { "permissions": { "allow": [] } }
+    }
+  },
+
+  "resetFromTemplate": {
+    "comment": "C 档：从 templates/*.template 还原。文件作为纯文本整体复制到目标路径。",
+    "mapping": {
+      "project.config.ts": "templates/project.config.ts.template",
+      "tests/setup/api-helpers.ts": "templates/api-helpers.ts.template",
+      "README.md": "templates/README.md.template"
+    }
+  },
+
+  "preserve": {
+    "comment": "D 档：永不清理（即使被 clear 的 glob 匹配到，也跳过）。模板层核心资产。",
+    "globs": [
+      "tests/ui/examples/**",
+      "tests/api/examples/**",
+      "tests/setup/db-verify.ts",
+      "tests/setup/db-verify-executor.example.ts",
+      "tests/setup/track-data.ts",
+      "tests/setup/auth.setup.ts",
+      "tests/setup/zentao-api-client.ts",
+      "scripts/**",
+      ".claude/skills/**",
+      "templates/**",
+      "playwright.config.ts",
+      "package.json",
+      "package-lock.json",
+      "CLAUDE.md",
+      "MIGRATE.md",
+      "tests/CLAUDE.md",
+      "docs/CLAUDE.md",
+      "template.config.json",
+      ".gitignore",
+      ".env.local.example",
+      ".env.local",
+      ".env*.local"
+    ]
+  }
+}
